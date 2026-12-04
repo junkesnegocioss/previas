@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Barbearia Agronômica · Florianópolis</title>
+<meta name="description" content="Barbearia Agronômica — Barbearia · Florianópolis">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12100e;--a:#c9a45c;--red:#8c2f23;--paper:#efe6d2;--ink:#1c1915;--muted:#a59c8a;--head:'Playfair Display',Georgia,serif;--label:'Oswald',Impact,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--paper);line-height:1.6;overflow-x:hidden}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+/* grão de filme por cima de tudo */
+body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,1%)}100%{transform:translate(0,0)}}
+
+/* abertura */
+.loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:clip-path 1s var(--ease)}
+.loader.out{clip-path:inset(0 0 100% 0)}
+.loader .nm{font-family:var(--head);font-size:clamp(28px,5vw,52px);font-style:italic;opacity:0;animation:fadeUp .8s .15s var(--ease) forwards;text-align:center;padding:0 20px}
+.pole{width:min(260px,60vw);height:10px;border-radius:99px;overflow:hidden;background:repeating-linear-gradient(-45deg,var(--paper) 0 10px,var(--red) 10px 20px,var(--paper) 20px 30px,#1f3d73 30px 40px);background-size:56px 100%;animation:pole .6s linear infinite}
+@keyframes pole{to{background-position:56px 0}}
+
+/* barra de prévia */
+.preview{position:relative;z-index:70;background:#000;color:#cfc6b4;font-size:12px;text-align:center;padding:7px 40px 7px 16px;letter-spacing:.02em}
+.quero{position:fixed;right:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:8px;padding:14px 20px;border-radius:999px;background:#25d366;color:#fff;font:600 15px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:qpulse 2.4s ease-in-out 3s infinite}
+.quero small{display:block;font-weight:400;font-size:11px;opacity:.9;margin-top:3px}
+@keyframes qpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media(max-width:600px){.quero{left:16px;right:16px;justify-content:center;bottom:12px}}
+.preview button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#cfc6b4;font-size:16px;cursor:pointer}
+
+/* topo */
+header.top{position:fixed;left:0;right:0;top:var(--pv,32px);z-index:50;transition:background .4s,top .3s,box-shadow .4s,backdrop-filter .4s}
+header.top.solid{top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--head);font-size:20px;font-weight:700}
+.mono{width:42px;height:42px;border:1.5px solid var(--a);border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-style:italic;color:var(--a);font-size:19px;position:relative}
+.mono::after{content:"";position:absolute;inset:3px;border:1px dashed color-mix(in srgb,var(--a) 50%,transparent);border-radius:50%}
+.links{display:flex;gap:28px;font-family:var(--label);text-transform:uppercase;letter-spacing:.18em;font-size:13px}
+.links a{position:relative;opacity:.85;transition:opacity .3s}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--a);transition:right .35s var(--ease)}
+.links a:hover{opacity:1}.links a:hover::after{right:0}
+
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--a);color:#16120c;font-family:var(--label);text-transform:uppercase;letter-spacing:.14em;font-size:14px;font-weight:500;padding:15px 26px;border-radius:2px;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px -10px color-mix(in srgb,var(--a) 70%,transparent)}
+.btn:hover::before{transform:translateX(120%)}
+.btn.ghost{background:transparent;color:var(--paper);border:1px solid rgba(239,230,210,.45)}
+.btn.sm{padding:11px 18px;font-size:12px}
+.btn svg{width:18px;height:18px}
+
+/* capa */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero .bgimg{position:absolute;inset:0;z-index:-2;background:url('foto-1.jpg') center/cover;animation:kb 22s ease-in-out infinite alternate;filter:sepia(.35) saturate(.85) contrast(1.05)}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 30% 50%,rgba(0,0,0,.35),rgba(0,0,0,.88)),linear-gradient(180deg,rgba(0,0,0,.5),transparent 30%,rgba(0,0,0,.6))}
+.hero .wrap{width:100%;padding-top:120px;padding-bottom:90px}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-family:var(--label);text-transform:uppercase;letter-spacing:.32em;font-size:13px;color:var(--a)}
+.eyebrow::before,.eyebrow::after{content:"";width:38px;height:1px;background:currentColor}
+.hero h1{font-family:var(--head);font-weight:900;font-size:clamp(44px,8.4vw,112px);line-height:.98;margin:26px 0 24px;max-width:13ch;letter-spacing:-.01em}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+.hero h1 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
+.hero h1 .w:nth-child(even)>span{font-style:italic;font-weight:400;color:var(--a)}
+.ready .hero h1 .w>span{transform:none}
+.hero .lead{font-size:clamp(16px,1.6vw,19px);color:#d9cfbb;max-width:46ch;margin-bottom:34px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px}
+.fade{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.ready .fade{opacity:1;transform:none}
+.stamp{position:absolute;right:max(24px,6vw);bottom:110px;width:150px;height:150px;display:grid;place-items:center}
+.stamp svg{position:absolute;inset:0;animation:spin 18s linear infinite;fill:var(--paper)}
+.stamp b{font-family:var(--head);font-size:40px;color:var(--a);line-height:1;text-align:center}
+.stamp b small{display:block;font-family:var(--label);font-size:11px;letter-spacing:.2em;color:var(--paper);margin-top:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-family:var(--label);font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.7;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll::after{content:"";width:1px;height:46px;background:linear-gradient(var(--a),transparent);animation:drip 2s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* faixa que corre */
+.ticker{background:var(--a);color:#16120c;overflow:hidden;border-block:1px solid rgba(0,0,0,.25);transform:rotate(-1.2deg) scale(1.02);margin:-14px 0 0;position:relative;z-index:3;}
+.ticker .run{display:flex;width:max-content;animation:tick 38s linear infinite;padding:16px 0}
+.ticker span{font-family:var(--label);text-transform:uppercase;letter-spacing:.2em;font-size:15px;font-weight:500;white-space:nowrap;padding:0 22px}
+.ticker i{font-style:normal;opacity:.7}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* seções */
+section.blk{padding:130px 0;position:relative}
+.label{font-family:var(--label);text-transform:uppercase;letter-spacing:.3em;font-size:12.5px;color:var(--a);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.label::before{content:"";width:28px;height:1px;background:currentColor}
+h2{font-family:var(--head);font-size:clamp(34px,5vw,62px);line-height:1.05;font-weight:700;margin-bottom:28px;max-width:18ch}
+h2 em{color:var(--a);font-weight:400}
+.ornament{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--a);margin:0 auto;opacity:.8}
+.ornament::before,.ornament::after{content:"";height:1px;width:min(160px,22vw);background:linear-gradient(90deg,transparent,currentColor)}
+.ornament::after{transform:scaleX(-1)}
+.ornament svg{width:34px;height:34px}
+
+/* sobre */
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}
+.about p.txt{font-size:20px;color:#d9cfbb;max-width:56ch}
+.about p.txt::first-letter{font-family:var(--head);float:left;font-size:4.2em;line-height:.8;padding:6px 12px 0 0;color:var(--a)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(239,230,210,.14);border:1px solid rgba(239,230,210,.14)}
+.stat{background:var(--bg);padding:34px 26px}
+.stat b{display:block;font-family:var(--head);font-size:clamp(40px,5vw,58px);line-height:1;color:var(--paper)}
+.stat b .st{font-size:.45em;color:var(--a);vertical-align:middle;margin-left:6px}
+.stat span{font-family:var(--label);text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:var(--muted);display:block;margin-top:10px}
+.stat.wide{grid-column:span 2}
+
+/* galeria */
+.paper{background:var(--paper);color:var(--ink)}
+.paper .label{color:var(--red)}
+.paper h2 em{color:var(--red)}
+.gal{columns:3 280px;column-gap:16px}
+.gal figure{break-inside:avoid;margin-bottom:16px;position:relative;overflow:hidden;cursor:zoom-in;background:#d9cfbb;padding:10px 10px 34px;background:#fbf7ee;box-shadow:0 10px 30px -14px rgba(0,0,0,.45);transition:transform .6s var(--ease),box-shadow .6s}
+.gal figure:nth-child(3n+1){transform:rotate(-1.2deg)}
+.gal figure:nth-child(3n+2){transform:rotate(.9deg)}
+.gal figure:hover{transform:rotate(0) translateY(-6px) scale(1.02);box-shadow:0 26px 50px -20px rgba(0,0,0,.55);z-index:2}
+.gal .ph{overflow:hidden}
+.gal img{width:100%;height:auto;transition:transform 1.2s var(--ease),filter .8s;filter:sepia(.55) contrast(1.05) saturate(.8)}
+.gal figure:hover img{transform:scale(1.07);filter:none}
+.gal figcaption{position:absolute;left:12px;right:12px;bottom:9px;font-size:11px;color:#6b604d;font-family:var(--label);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* tela cheia das fotos */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(8,7,6,.94);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:90vw;max-height:84vh;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.94);transition:transform .5s var(--ease)}
+.lb.on img{transform:none}
+.lb button{position:absolute;background:none;border:1px solid rgba(239,230,210,.35);color:var(--paper);width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;transition:background .3s}
+.lb button:hover{background:rgba(239,230,210,.12)}
+.lb .x{top:24px;right:24px}.lb .pv{left:24px}.lb .nx{right:24px}
+.lb .cnt{position:absolute;bottom:24px;font-family:var(--label);letter-spacing:.3em;font-size:12px;color:var(--muted)}
+
+/* avaliações */
+.rev{position:relative;max-width:900px;margin:0 auto;text-align:center}
+.rev .q{font-family:var(--head);font-size:180px;line-height:.6;color:var(--a);opacity:.25;height:80px}
+.slides{display:grid}
+.slide{grid-area:1/1;opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease);pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.slide p{font-family:var(--head);font-size:clamp(21px,2.6vw,30px);font-style:italic;line-height:1.45;margin:10px 0 26px}
+.slide .who{font-family:var(--label);text-transform:uppercase;letter-spacing:.22em;font-size:13px;color:var(--muted)}
+.slide .who b{color:var(--paper);font-weight:500}
+.slide .stars{color:var(--a);letter-spacing:4px;font-size:18px}
+.dots-nav{display:flex;justify-content:center;gap:10px;margin-top:38px}
+.dots-nav button{width:34px;height:3px;border:0;background:rgba(239,230,210,.25);cursor:pointer;transition:background .3s,width .3s}
+.dots-nav button.on{background:var(--a);width:54px}
+.gsrc{text-align:center;margin-top:30px;font-size:13px;color:var(--muted)}
+
+/* visite */
+.visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:stretch}
+.ticket{background:#fbf7ee;color:var(--ink);padding:40px 36px;position:relative;box-shadow:0 20px 50px -24px rgba(0,0,0,.7);}
+.ticket::before,.ticket::after{content:"";position:absolute;left:-14px;width:28px;height:28px;border-radius:50%;background:var(--paper);top:50%;transform:translateY(-50%)}.ticket::after{left:auto;right:-14px}
+.ticket h3{font-family:var(--head);font-size:28px;margin-bottom:6px}
+.ticket .sub{font-family:var(--label);text-transform:uppercase;letter-spacing:.24em;font-size:11.5px;color:var(--red);margin-bottom:24px}
+.hours{list-style:none}
+.hours li{display:flex;align-items:baseline;gap:10px;padding:9px 0;font-size:15px;text-transform:capitalize;transition:color .3s}
+.hours .dots{flex:1;border-bottom:1.5px dotted rgba(28,25,21,.3);transform:translateY(-4px)}
+.hours .t{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hours li.today{color:var(--red);font-weight:600}
+.hours li.today .d::after{content:" · hoje";font-family:var(--label);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.addr{margin-top:26px;padding-top:22px;border-top:1px solid rgba(28,25,21,.15);font-size:15px}
+.addr a{text-decoration:underline;text-underline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid rgba(28,25,21,.25);font-size:14px;font-weight:500;transition:background .3s,color .3s;word-break:break-all}
+.chip:hover{background:var(--ink);color:var(--paper)}
+.chip svg{width:17px;height:17px;flex:none}
+.map{width:100%;height:100%;min-height:420px;border:0;filter:sepia(.5) grayscale(.3) contrast(1.05);transition:filter .8s}
+.map:hover{filter:none}
+
+/* chamada final */
+.cta{position:relative;text-align:center;padding:150px 0;overflow:hidden;background:#0c0a08}
+.cta::before,.cta::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(-45deg,var(--paper) 0 12px,var(--red) 12px 24px,var(--paper) 24px 36px,#1f3d73 36px 48px);background-size:68px 100%;animation:pole 1.4s linear infinite}.cta::before{top:0}.cta::after{bottom:0;animation-direction:reverse}
+.cta h2{margin:0 auto 18px;max-width:16ch}
+.cta p{color:var(--muted);margin-bottom:38px;font-size:18px}
+.cta .chips{justify-content:center;margin-top:30px}
+.cta .chip{border-color:rgba(239,230,210,.3)}
+.cta .chip:hover{background:var(--paper);color:var(--ink)}
+
+footer{padding:46px 0;text-align:center;font-size:13px;color:var(--muted);border-top:1px solid rgba(239,230,210,.08)}
+footer .brand{justify-content:center;margin-bottom:14px;color:var(--paper)}
+
+.float{position:fixed;right:20px;bottom:20px;z-index:55;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:scale(0);transition:transform .5s var(--ease)}
+.float.show{transform:scale(1)}
+.float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ping 2.2s infinite}
+.float svg{width:30px;height:30px}
+@keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media(max-width:900px){
+  .links{display:none}
+  .about,.visit{grid-template-columns:1fr;gap:44px}
+  .stamp{width:116px;height:116px;bottom:auto;top:110px;right:20px}.stamp b{font-size:30px}
+  section.blk{padding:90px 0}
+  .cta{padding:110px 0}
+}
+@media(max-width:560px){.nav .btn{display:none}.hero .wrap{padding-top:150px}.stamp{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.fade{opacity:1;transform:none}.hero h1 .w>span{transform:none}}
+</style>
+</head>
+<body class="lock">
+<div class="loader" id="loader"><div class="nm">Barbearia Agronômica</div><div class="pole"></div></div>
+
+<a class="quero" href="https://34-61-191-123.sslip.io/q/barbearia-agronomica-florianopolis" rel="nofollow"><span>✋ Quero este site<small>Fale com quem criou esta prévia</small></span></a>
+<div class="preview" id="pvbar">Prévia de site criada para Barbearia Agronômica por Junkes AI Company · fotos, avaliações e dados do perfil público no Google<button aria-label="Fechar aviso" onclick="this.parentNode.remove();document.documentElement.style.setProperty('--pv','0px')">×</button></div>
+
+<header class="top" id="top"><div class="wrap nav">
+  <a class="brand" href="#"><span class="mono">BA</span>Barbearia Agronômica</a>
+  <nav class="links"><a href="#sobre">A casa</a><a href="#galeria">Galeria</a><a href="#avaliacoes">Avaliações</a><a href="#visite">Visite</a></nav>
+  <a class="btn sm" href="https://wa.me/5548991600031?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Barbearia%20Agron%C3%B4mica%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar</a>
+</div></header>
+
+<section class="hero">
+  <div class="bgimg"></div>
+  <div class="wrap">
+    <span class="eyebrow fade">Barbearia · Florianópolis</span>
+    <h1><span class="w"><span>Barbearia</span></span> <span class="w"><span>Agronômica</span></span></h1>
+    <p class="lead fade" style="transition-delay:.35s">Nota 4,9 no Google com 40 avaliações de clientes em Florianópolis.</p>
+    <div class="actions fade" style="transition-delay:.5s">
+      <a class="btn" href="https://wa.me/5548991600031?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Barbearia%20Agron%C3%B4mica%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Agendar pelo WhatsApp</a>
+      <a class="btn ghost" href="#galeria">Ver o ambiente</a>
+    </div>
+  </div>
+  <div class="stamp fade" style="transition-delay:.8s"><svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-family="Oswald,Impact,sans-serif" font-size="15.5" letter-spacing="3.2"><textPath href="#c">★ NOTA 4,9 NO GOOGLE ★ 40 AVALIAÇÕES </textPath></text></svg><b>4,9<small>★★★★★</small></b></div>
+  <div class="scroll">Role</div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="run"><span>Barbearia Agronômica</span><i>✂</i><span>Florianópolis</span><i>✂</i><span>★ 4,9 no Google</span><i>✂</i><span>40 avaliações</span><i>✂</i><span>Barbearia</span><i>✂</i><span>Barbearia Agronômica</span><i>✂</i><span>Florianópolis</span><i>✂</i><span>★ 4,9 no Google</span><i>✂</i><span>40 avaliações</span><i>✂</i><span>Barbearia</span><i>✂</i><span>Barbearia Agronômica</span><i>✂</i><span>Florianópolis</span><i>✂</i><span>★ 4,9 no Google</span><i>✂</i><span>40 avaliações</span><i>✂</i><span>Barbearia</span><i>✂</i><span>Barbearia Agronômica</span><i>✂</i><span>Florianópolis</span><i>✂</i><span>★ 4,9 no Google</span><i>✂</i><span>40 avaliações</span><i>✂</i><span>Barbearia</span><i>✂</i></div></div>
+
+<section class="blk" id="sobre"><div class="wrap about">
+  <div>
+    <div class="label rv">A casa</div>
+    <h2 class="rv d1">Barbearia Agronômica, <em>Florianópolis</em></h2>
+    <p class="txt rv d2">Barbearia em Florianópolis, com a avaliação de quem já foi cliente: nota 4,9 no Google.</p>
+  </div>
+  <div class="stats rv d2">
+    <div class="stat"><b data-count="4.9" data-dec="1">4,9<span class="st">★</span></b><span>Nota no Google</span></div>
+    <div class="stat"><b data-count="40">40</b><span>Avaliações</span></div>
+    <div class="stat wide"><b data-count="9">9</b><span>Fotos do espaço</span></div>
+  </div>
+</div></section>
+
+<section class="blk paper" id="galeria"><div class="wrap">
+  <div class="label rv">Galeria</div>
+  <h2 class="rv d1">Ambiente <em>&amp;</em> cortes</h2>
+  <div class="gal">
+  <figure class="rv d0" data-i="0"><div class="ph"><img src="foto-2.jpg" alt="Foto de Barbearia Agronômica" loading="lazy"></div><figcaption>Foto: Barbearia Agronômica</figcaption></figure>
+  <figure class="rv d1" data-i="1"><div class="ph"><img src="foto-3.jpg" alt="Foto de Barbearia Agronômica" loading="lazy"></div><figcaption>Foto: Barbearia Agronômica</figcaption></figure>
+  <figure class="rv d2" data-i="2"><div class="ph"><img src="foto-4.jpg" alt="Foto de Barbearia Agronômica" loading="lazy"></div><figcaption>Foto: Barbearia Agronômica</figcaption></figure>
+  <figure class="rv d0" data-i="3"><div class="ph"><img src="foto-5.jpg" alt="Foto de Barbearia Agronômica" loading="lazy"></div><figcaption>Foto: Barbearia Agronômica</figcaption></figure>
+  <figure class="rv d1" data-i="4"><div class="ph"><img src="foto-6.jpg" alt="Foto de Barbearia Agronômica" loading="lazy"></div><figcaption>Foto: Barbearia Agronômica</figcaption></figure>
+  <figure class="rv d2" data-i="5"><div class="ph"><img src="foto-7.jpg" alt="Foto de Barbearia Agronômica" loading="lazy"></div><figcaption>Foto: Barbearia Agronômica</figcaption></figure>
+  <figure class="rv d0" data-i="6"><div class="ph"><img src="foto-8.jpg" alt="Foto de Barbearia Agronômica" loading="lazy"></div><figcaption>Foto: Barbearia Agronômica</figcaption></figure>
+  <figure class="rv d1" data-i="7"><div class="ph"><img src="foto-9.jpg" alt="Foto de Barbearia Agronômica" loading="lazy"></div><figcaption>Foto: Savana Cristina</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="blk" id="avaliacoes"><div class="wrap">
+  <div class="ornament rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4M14.5 12h0"/></svg></div>
+  <div class="rev">
+    <div class="label rv" style="justify-content:center;margin-top:34px">Avaliações</div>
+    <h2 class="rv d1" style="margin:0 auto 10px">Quem senta na cadeira, aprova</h2>
+    <div class="q">“</div>
+    <div class="slides">
+    <div class="slide on"><div class="stars">★★★★★</div><p>Os meninos são muito educados, trabalho incrível isaac ama corta o cabelo com vocês 🤎✨🙌🏽
+Super indico !</p><div class="who"><b>Marcos Eduardo Santos</b> · 2 semanas atrás</div></div>
+    <div class="slide"><div class="stars">★★★★★</div><p>Sou de chapeco de pasagem fui na agronômica,  pessol nota 10 cuida cada detalhe do corte e valor super acessível,  podem ir sem medo</p><div class="who"><b>alexssandro rodrigues</b> · um mês atrás</div></div>
+    <div class="slide"><div class="stars">★★★★★</div><p>Única barbearia que acertou meu corte nota 5</p><div class="who"><b>Lucas</b> · 2 semanas atrás</div></div>
+    <div class="slide"><div class="stars">★★★★★</div><p>A melhor barbearia da região!
+Um atendimento excelente, e os preços são bem acessíveis.
+O resultado dos cortes são sensacionais!
+Super aprovado!</p><div class="who"><b>Rivan</b> · 3 anos atrás</div></div>
+    </div>
+    <div class="dots-nav"><button aria-label="Avaliação 1" class="on"></button><button aria-label="Avaliação 2"></button><button aria-label="Avaliação 3"></button><button aria-label="Avaliação 4"></button></div>
+    <p class="gsrc">Avaliações reais publicadas no Google · 40 no total</p>
+  </div>
+</div></section>
+
+<section class="blk paper" id="visite"><div class="wrap">
+  <div class="label rv">Visite</div>
+  <h2 class="rv d1">Venha nos visitar</h2>
+  <div class="visit">
+    <div class="ticket rv">
+      <h3>Barbearia Agronômica</h3>
+      <div class="sub">Horário de funcionamento</div>
+      <ul class="hours"><li data-day="0"><span class="d">segunda-feira</span><span class="dots"></span><span class="t">09:00 – 20:00</span></li><li data-day="1"><span class="d">terça-feira</span><span class="dots"></span><span class="t">09:00 – 20:00</span></li><li data-day="2"><span class="d">quarta-feira</span><span class="dots"></span><span class="t">09:00 – 20:00</span></li><li data-day="3"><span class="d">quinta-feira</span><span class="dots"></span><span class="t">09:00 – 20:00</span></li><li data-day="4"><span class="d">sexta-feira</span><span class="dots"></span><span class="t">09:00 – 20:00</span></li><li data-day="5"><span class="d">sábado</span><span class="dots"></span><span class="t">09:00 – 16:00</span></li><li data-day="6"><span class="d">domingo</span><span class="dots"></span><span class="t">Fechado</span></li></ul>
+      <div class="addr">R. Antônio Carlos Ferreira, 126 - Agronômica, Florianópolis - SC, 88025-210 · <a href="https://maps.google.com/?cid=9414498050478606996&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA" target="_blank" rel="noopener">Como chegar</a><br><strong>Telefone:</strong> <a href="tel:+5548991600031">(48) 99160-0031</a></div>
+      <div class="chips"><a class="chip" href="https://wa.me/5548991600031" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg> WhatsApp</a></div>
+    </div>
+    <iframe class="map rv d1" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Barbearia%20Agron%C3%B4mica%2C%20R.%20Ant%C3%B4nio%20Carlos%20Ferreira%2C%20126%20-%20Agron%C3%B4mica%2C%20Florian%C3%B3polis%20-%20SC%2C%2088025-210&output=embed" title="Mapa"></iframe>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <div class="ornament rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3-1 7-1 10 0l7-9c-3-1-6 0-8 2L3 15z"/><path d="M13 15l3 5M7.5 14.4l1 1.6"/></svg></div>
+  <h2 class="rv d1" style="margin-top:30px">Seu próximo corte começa aqui.</h2>
+  <p class="rv d2">Atendimento rápido pelo WhatsApp.</p>
+  <a class="btn rv d3" href="https://wa.me/5548991600031?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Barbearia%20Agron%C3%B4mica%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Agendar pelo WhatsApp</a>
+  <div class="chips"><a class="chip" href="https://wa.me/5548991600031" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg> WhatsApp</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="brand"><span class="mono">BA</span>Barbearia Agronômica</div>
+  © 2026 Barbearia Agronômica · Site modelo por Junkes AI Company
+</div></footer>
+
+<a class="float" id="float" href="https://wa.me/5548991600031?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Barbearia%20Agron%C3%B4mica%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-label="Foto ampliada"><button class="x" aria-label="Fechar">×</button><button class="pv" aria-label="Anterior">‹</button><img alt=""><button class="nx" aria-label="Próxima">›</button><div class="cnt"></div></div>
+
+<script>
+(function(){
+  var b=document.body,top=document.getElementById('top'),pv=document.getElementById('pvbar');
+  if(pv)document.documentElement.style.setProperty('--pv',pv.offsetHeight+'px');
+  function start(){var l=document.getElementById('loader');if(!l)return;l.classList.add('out');b.classList.remove('lock');setTimeout(function(){b.classList.add('ready');},150);setTimeout(function(){l.remove();},1100);}
+  var done=false;function go(){if(!done){done=true;setTimeout(start,700);}}
+  if(document.readyState==='complete')go();else window.addEventListener('load',go);
+  setTimeout(go,2200);
+
+  var fl=document.getElementById('float');
+  function onScroll(){var y=window.scrollY;top.classList.toggle('solid',y>40);if(fl)fl.classList.toggle('show',y>window.innerHeight*.6);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // revelar ao rolar + contadores
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+    e.target.querySelectorAll&&e.target.querySelectorAll('[data-count]').forEach(count);});},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  function count(el){var end=parseFloat(el.getAttribute('data-count')),dec=+el.getAttribute('data-dec')||0,star=el.querySelector('.st'),t0=null;
+    function f(t){if(!t0)t0=t;var k=Math.min((t-t0)/1600,1),v=end*(1-Math.pow(1-k,3));el.firstChild.nodeValue=v.toFixed(dec).replace('.',',');if(k<1)requestAnimationFrame(f);}
+    if(el.firstChild&&el.firstChild.nodeType===3)requestAnimationFrame(f);void star;}
+
+  // horário de hoje
+  var today=(new Date().getDay()+6)%7,li=document.querySelector('.hours li[data-day="'+today+'"]');if(li)li.classList.add('today');
+
+  // avaliações
+  var sl=[].slice.call(document.querySelectorAll('.slide')),dt=[].slice.call(document.querySelectorAll('.dots-nav button')),cur=0,timer;
+  function show(i){if(!sl.length)return;cur=(i+sl.length)%sl.length;sl.forEach(function(s,k){s.classList.toggle('on',k===cur);});dt.forEach(function(s,k){s.classList.toggle('on',k===cur);});}
+  function auto(){clearInterval(timer);if(sl.length>1)timer=setInterval(function(){show(cur+1);},6500);}
+  dt.forEach(function(x,k){x.addEventListener('click',function(){show(k);auto();});});auto();
+
+  // fotos em tela cheia
+  var figs=[].slice.call(document.querySelectorAll('.gal figure')),lb=document.getElementById('lb'),im=lb.querySelector('img'),cn=lb.querySelector('.cnt'),gi=0;
+  function open(i){gi=(i+figs.length)%figs.length;im.src=figs[gi].querySelector('img').src;cn.textContent=(gi+1)+' / '+figs.length;lb.classList.add('on');b.classList.add('lock');}
+  function close(){lb.classList.remove('on');b.classList.remove('lock');}
+  figs.forEach(function(f,i){f.addEventListener('click',function(){open(i);});});
+  lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(){open(gi-1);};lb.querySelector('.nx').onclick=function(){open(gi+1);};
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(gi-1);if(e.key==='ArrowRight')open(gi+1);});
+
+  // leve paralaxe na capa
+  var bg=document.querySelector('.hero .bgimg');
+  window.addEventListener('scroll',function(){var y=window.scrollY;if(bg&&y<window.innerHeight)bg.style.translate='0 '+(y*.25)+'px';},{passive:true});
+})();
+</script>
+</body>
+</html>
