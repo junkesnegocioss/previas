@@ -47,6 +47,7 @@ footer .aviso{max-width:720px;margin:0 auto 10px}
 .float{position:fixed;right:16px;bottom:16px;z-index:9}
 .som{position:fixed;left:16px;bottom:16px;z-index:9;background:rgba(13,31,45,.85);color:var(--txt);border:1px solid rgba(224,164,58,.5);border-radius:999px;padding:10px 16px;font:600 .9rem Inter,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
 .som.on{border-color:var(--gold);color:var(--gold)}
+.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:rgba(224,164,58,.92);color:#1b1206;font-size:2rem;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4);padding-left:6px}
 @media(max-width:900px){.demos{grid-template-columns:1fr;max-width:420px;margin:0 auto}.grid{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}header .btn{display:none}}
 </style></head><body>
@@ -108,18 +109,39 @@ footer .aviso{max-width:720px;margin:0 auto 10px}
 <audio id="bg" src="../_videos/musica-pagina.mp3" loop preload="none"></audio>
 <script>
 (function(){
-  // Som: música de fundo contínua + narração só do vídeo que está na tela.
-  // O navegador só libera áudio depois de um toque, então liga no primeiro toque ou no botão.
+  // Vídeos à prova de bloqueio: tentam tocar mudos; se o celular bloquear, aparece um ▶ grande.
+  // Som: música de fundo contínua + narração do vídeo que está na tela (liga no 1º toque ou no botão).
   var bg=document.getElementById('bg'),btn=document.getElementById('som'),vids=[].slice.call(document.querySelectorAll('.demo video'));
   var on=false,atual=null,vis=new Map();bg.volume=0.22;
-  function foco(){var best=null,r=0;vis.forEach(function(v,el){if(v>r){r=v;best=el}});return r>0.5?best:null}
-  function narrar(){var v=foco();vids.forEach(function(x){if(x!==v)x.muted=true});
-    if(on&&v&&v!==atual){v.currentTime=0;v.muted=false;v.play().catch(function(){})}
-    if(!on&&v)v.muted=true;atual=on?v:null}
-  function liga(){on=true;btn.textContent='🔇 Desligar som';btn.classList.add('on');bg.play().catch(function(){});atual=null;narrar()}
+  function overlay(v,show){var o=v.parentNode.querySelector('.play');if(o)o.style.display=show?'flex':'none'}
+  function tocar(v,comSom){
+    v.muted=!comSom;
+    var p=v.play();
+    if(p&&p.then)p.then(function(){overlay(v,false)}).catch(function(){
+      if(comSom){v.muted=true;var q=v.play();if(q&&q.catch)q.then(function(){overlay(v,false)}).catch(function(){overlay(v,true)})}
+      else overlay(v,true);
+    });
+  }
+  vids.forEach(function(v){
+    var o=document.createElement('button');o.type='button';o.className='play';o.setAttribute('aria-label','Tocar vídeo');o.innerHTML='&#9654;';
+    o.addEventListener('click',function(e){e.stopPropagation();if(!on)ligarSom(v);v.currentTime=0;tocar(v,true);atual=v});
+    v.parentNode.appendChild(o);
+    v.addEventListener('playing',function(){overlay(v,false)});
+    tocar(v,false);
+  });
+  function foco(){var best=null,r=0;vis.forEach(function(x,el){if(x>r){r=x;best=el}});return r>0.5?best:null}
+  function narrar(){var v=foco();
+    vids.forEach(function(x){if(x!==v&&!x.muted)x.muted=true});
+    if(on&&v&&v!==atual){v.currentTime=0;tocar(v,true)}
+    atual=on?v:null}
+  function ligarSom(alvo){on=true;btn.textContent='🔇 Desligar som';btn.classList.add('on');bg.play().catch(function(){});
+    // "destrava" os vídeos dentro do toque (necessário no iPhone)
+    vids.forEach(function(x){if(x!==alvo){x.muted=true;x.play().catch(function(){})}});
+    atual=null}
+  function liga(){ligarSom(null);narrar()}
   function desliga(){on=false;btn.textContent='🔊 Ativar som';btn.classList.remove('on');bg.pause();vids.forEach(function(x){x.muted=true});atual=null}
   btn.addEventListener('click',function(e){e.stopPropagation();on?desliga():liga()});
-  var primeiro=function(e){document.removeEventListener('pointerdown',primeiro);if(!on&&e.target!==btn)liga()};
+  var primeiro=function(e){document.removeEventListener('pointerdown',primeiro);if(!on&&e.target!==btn&&!(e.target.classList&&e.target.classList.contains('play')))liga()};
   document.addEventListener('pointerdown',primeiro);
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){vis.set(en.target,en.intersectionRatio)});narrar()},{threshold:[0,.25,.5,.75,1]});vids.forEach(function(v){io.observe(v)})}
 })();
